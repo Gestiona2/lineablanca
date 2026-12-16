@@ -1,0 +1,117 @@
+# Línea Blanca: sitio estático (Astro) en el mismo servidor que tenía WordPress.
+# Este archivo reemplaza las reglas de WordPress del .htaccess anterior.
+
+DirectoryIndex index.html index.htm
+Options -Indexes
+ErrorDocument 404 /404.html
+
+# Un solo dominio: lineablanca.co -> www.lineablanca.co (301)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^lineablanca\.co$ [NC]
+  RewriteRule ^(.*)$ https://www.lineablanca.co/$1 [R=301,L]
+</IfModule>
+
+# Las páginas HTML nunca se guardan por mucho tiempo (ni el navegador ni Cloudflare):
+# así un cambio publicado se ve enseguida. Las imágenes, fuentes, CSS y JS sí se guardan.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# Compresión y caché de archivos estáticos
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# --- Redirecciones 301 del sitio anterior (WordPress) al sitio nuevo: conservan el posicionamiento ---
+
+Redirect 301 /servicio-tecnico-autorizado-aposentos/ /atendemos-en-bogota/
+Redirect 301 /servicio-tecnico-autorizado-bella-suiza/ /atendemos-en-bogota/
+Redirect 301 /servicio-tecnico-autorizado-gratamira/ /atendemos-en-bogota/
+Redirect 301 /servicio-tecnico-autorizado-colina-campestre/ /atendemos-en-bogota/
+Redirect 301 /servicio-tecnico-autorizado-bosques-de-medina/ /atendemos-en-bogota/
+Redirect 301 /servicio-tecnico-autorizado-chico/ /atendemos-en-bogota/
+Redirect 301 /servicio-tecnico-autorizado-san-patricio/ /atendemos-en-bogota/
+Redirect 301 /servicio-tecnico-autorizado-quinta-paredes/ /atendemos-en-bogota/
+Redirect 301 /servicio-tecnico-autorizado-la-felicidad/ /atendemos-en-bogota/
+Redirect 301 /servicio-tecnico-autorizado-cedritos/ /atendemos-en-bogota/
+Redirect 301 /servicio-tecnico-autorizado-mazuren/ /atendemos-en-bogota/
+Redirect 301 /servicio-tecnico-autorizado-san-cristobal-norte/ /atendemos-en-bogota/
+Redirect 301 /servicio-tecnico-autorizado-sindamanoy/ /atendemos-en-bogota/
+Redirect 301 /servicio-tecnico-autorizado-la-calera/ /atendemos-en-la-calera/
+Redirect 301 /servicio-tecnico-autorizado-funza/ /atendemos-en-funza/
+Redirect 301 /servicio-tecnico-autorizado-madrid/ /atendemos-en-madrid/
+Redirect 301 /servicio-tecnico-autorizado-mosquera/ /atendemos-en-mosquera/
+Redirect 301 /servicio-tecnico-autorizado-cota/ /atendemos-en-cota/
+Redirect 301 /servicio-tecnico-autorizado-chia/ /atendemos-en-chia/
+Redirect 301 /servicio-tecnico-autorizado-cajica/ /atendemos-en-cajica/
+Redirect 301 /reparacion-de-lavadoras-samsung/ /marcas/samsung/
+Redirect 301 /reparacion-de-lavadoras-lg/ /marcas/lg/
+Redirect 301 /reparacion-de-lavadoras-whirlpool/ /marcas/whirlpool/
+Redirect 301 /reparacion-de-lavadoras-haceb/ /marcas/haceb/
+Redirect 301 /reparacion-de-lavadoras-mabe/ /marcas/mabe/
+Redirect 301 /reparacion-de-lavadoras-frigidaire/ /marcas/frigidaire/
+Redirect 301 /reparacion-de-lavadoras-electrolux/ /marcas/electrolux/
+Redirect 301 /reparacion-de-lavadoras-kenmore/ /marcas/kenmore/
+Redirect 301 /reparacion-de-lavadoras-centrales/ /marcas/centrales/
+Redirect 301 /reparacion-de-neveras-samsung/ /marcas/samsung/
+Redirect 301 /reparacion-de-neveras-lg/ /marcas/lg/
+Redirect 301 /reparacion-de-neveras-whirlpool/ /marcas/whirlpool/
+Redirect 301 /reparacion-de-neveras-haceb/ /marcas/haceb/
+Redirect 301 /reparacion-de-neveras-mabe/ /marcas/mabe/
+Redirect 301 /reparacion-de-neveras-frigidaire/ /marcas/frigidaire/
+Redirect 301 /reparacion-de-neveras-electrolux/ /marcas/electrolux/
+Redirect 301 /reparacion-de-calentadores-bosch/ /marcas/bosch/
+Redirect 301 /reparacion-de-calentadores-sueco/ /marcas/sueco/
+Redirect 301 /reparacion-de-calentadores-haceb/ /marcas/haceb/
+Redirect 301 /reparacion-de-calentadores-cimsa/ /marcas/cimsa/
+Redirect 301 /reparacion-de-calentadores-clasic/ /marcas/clasic/
+Redirect 301 /reparacion-de-calentadores-mabe/ /marcas/mabe/
+Redirect 301 /reparacion-de-calentadores-abba/ /marcas/abba/
+Redirect 301 /reparacion-de-calentadores-challenger/ /marcas/challenger/
+Redirect 301 /reparacion-de-estufas-whirlpool/ /marcas/whirlpool/
+Redirect 301 /reparacion-de-estufas-samsung/ /marcas/samsung/
+Redirect 301 /reparacion-de-estufas-kitchenaid/ /marcas/kitchenaid/
+Redirect 301 /reparacion-de-estufas-general-electric/ /marcas/general-electric/
+Redirect 301 /reparacion-de-estufas-challenger/ /marcas/challenger/
+Redirect 301 /reparacion-de-secadoras-samsung/ /marcas/samsung/
+Redirect 301 /reparacion-de-secadoras-lg/ /marcas/lg/
+Redirect 301 /reparacion-de-secadoras-whirlpool/ /marcas/whirlpool/
+Redirect 301 /reparacion-de-secadoras-haceb/ /marcas/haceb/
+Redirect 301 /reparacion-de-secadoras-mabe/ /marcas/mabe/
+Redirect 301 /reparacion-de-secadoras-frigidaire/ /marcas/frigidaire/
+Redirect 301 /reparacion-de-secadoras-electrolux/ /marcas/electrolux/
+Redirect 301 /reparacion-de-hornos-black-and-decker/ /marcas/black-and-decker/
+Redirect 301 /reparacion-de-hornos-challenger/ /marcas/challenger/
+Redirect 301 /reparacion-de-hornos-electrolux/ /marcas/electrolux/
+Redirect 301 /reparacion-de-hornos-haceb/ /marcas/haceb/
+Redirect 301 /reparacion-de-hornos-general-electric/ /marcas/general-electric/
+Redirect 301 /reparacion-de-hornos-oster/ /marcas/oster/
+Redirect 301 /reparacion-de-lavavajillas-bosch/ /marcas/bosch/
+Redirect 301 /reparacion-de-lavavajillas-electrolux/ /marcas/electrolux/
+Redirect 301 /reparacion-de-lavavajillas-lg/ /marcas/lg/
+Redirect 301 /reparacion-de-lavavajillas-samsung/ /marcas/samsung/
+Redirect 301 /reparacion-de-lavavajillas-whirlpool/ /marcas/whirlpool/
+Redirect 301 /servicio-tecnico-autorizado-colombia/ /
+Redirect 301 /reparacion-estufas-de-induccion/ /reparacion-de-estufas/
